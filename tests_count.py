@@ -12,8 +12,7 @@ from robot.api import TestSuite
 
 ROOT = Path(__file__).resolve().parent
 
-BACKEND = ROOT / "backend"
-PYTHON_TESTS = BACKEND / "tests"
+PYTHON_TESTS = ROOT / "backend/tests"
 
 ROBOT_TESTS = ROOT / "robot/tests"
 
@@ -48,7 +47,7 @@ def count_python_tests():
     # This allows imports such as:
     # from app import database
 
-    sys.path.insert(0, str(BACKEND))
+    sys.path.insert(0, str(PYTHON_TESTS.parent))
 
     counter = PytestCounter()
 
